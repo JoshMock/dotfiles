@@ -13,6 +13,7 @@
 !.local/share/chezmoi
 !.local/share/mail
 !.local/share/Zeal
+.local/state/sandboxes
 .mozilla
 .node-gyp
 .npm
@@ -65,3 +66,8 @@ Downloads/windows-vm
 .vmpi
 .vmsan
 .yarn
+
+.local/bin/uv
+.pkg-cache
+elasticsearch/distribution
+node_modules
