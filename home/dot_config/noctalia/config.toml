@@ -20,7 +20,6 @@ enabled = false
 enable_daemon = false
 
 [shell]
-app_icon_colorize = true
 clipboard_enabled = false
 font_family = "FiraCode Nerd Font Mono"
 
