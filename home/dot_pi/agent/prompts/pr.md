@@ -22,6 +22,7 @@ For each PR URL, do the following in order:
 8. After I approve, create ONE **pending** (draft) review with one inline comment per approved concern:
    - Anchor each comment on the most relevant line or line range of the PR head (`line`/`side: RIGHT`, plus `start_line`/`start_side` for ranges). Compute line numbers from the head version of the file.
    - Make each comment self-contained. State the problem, its impact, and a concrete fix.
+   - Be clear, but brief. Do not over-explain; the audience is another developer familiar with the code. If anything remains unclear to them, a back-and-forth dialog resolves that.
    - End each comment body with `\n\n<sub>authored by Pi Coding Agent (<model name>)</sub>`.
    - Write the payload to a temp JSON file as `{"body": "", "comments": [...]}` and run `gh api -X POST repos/<owner>/<repo>/pulls/<n>/reviews --input <file>`.
    - **NEVER** include an `event` field, and **NEVER** call the submit-review endpoint (`.../reviews/<id>/events`). Without `event`, GitHub keeps the review `PENDING`. Only I submit it.

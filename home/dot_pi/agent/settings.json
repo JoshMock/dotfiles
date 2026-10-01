@@ -1,23 +1,50 @@
 {
-  "lastChangelogVersion": "0.80.6",
+  "lastChangelogVersion": "1.8.0",
   "defaultProvider": "github-copilot",
-  "defaultModel": "claude-sonnet-4.6",
-  "defaultThinkingLevel": "off",
+  "defaultModel": "claude-sonnet-5.5",
+  "defaultThinkingLevel": "low",
   "hideThinkingBlock": true,
   "packages": [
     "../../Code/the-agency/packages/hashline-edit",
     "../../Code/the-agency/packages/observability",
-    "npm:lsp-pi",
     "npm:pi-subagents",
-    "git:github.com/DietrichGebert/ponytail"
+    "git:github.com/DietrichGebert/ponytail",
+    "npm:pi-slopchop",
+    "../../Code/the-agency/packages/pr-review",
+    {
+      "source": "/home/joshmock/.config/nono/packages/nolabs-ai/pi"
+    },
+    "npm:agents-cron",
+    "npm:pi-ask-user"
   ],
   "collapseChangelog": true,
   "treeFilterMode": "default",
   "enabledModels": [
-    "github-copilot/claude-opus-4.6",
-    "github-copilot/claude-sonnet-4.6",
-    "github-copilot/claude-haiku-4.5"
+    "github-copilot/claude-sonnet-5.5",
+    "github-copilot/claude-opus-5.5"
   ],
-  "theme": "dark",
-  "quietStartup": true
+  "theme": "noctalia",
+  "quietStartup": true,
+  "warnings": {
+    "anthropicExtraUsage": false
+  },
+  "cacheWarming": "idle",
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 32768,
+    "keepRecentTokens": 15000
+  },
+  "deviceId": "75dcc5de-7d10-4d4c-a9c4-6d1607eade26",
+  "extensionChangelogVersions": {
+    "{\"source\":\"../../Code/the-agency/packages/hashline-edit\",\"scope\":\"user\"}": "0.3.0",
+    "{\"source\":\"../../Code/the-agency/packages/observability\",\"scope\":\"user\"}": "0.4.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:agents-cron\",\"scope\":\"user\"}": "0.18.2"
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  }
 }
