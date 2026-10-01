@@ -36,6 +36,9 @@ uv = "latest"
 "github:asciimoo/hister" = "latest"
 "npm:agent-browser" = { version = "latest", postinstall = "agent-browser install" }
 "github:ouch-org/ouch" = "latest"
-"http:zp" = { version = "0.3.0", url = "https://raw.githubusercontent.com/EarthmanMuons/zmx-picker/v{{version}}/zp" }
+"http:zp" = { version = "latest", url = "https://raw.githubusercontent.com/EarthmanMuons/zmx-picker/v{{version}}/zp" }
 "npm:@earendil-works/pi-coding-agent" = "latest"
 "github:mozilla-ai/cq" = "latest"
+mdbook = "latest"
+gcloud = "latest"
+"pipx:topgrade" = "latest"
