@@ -81,4 +81,7 @@ if command -v zmx &> /dev/null; then
   eval "$(zmx completions zsh)"
 fi
 
-alias nopi='nono run --silent --profile pi --allow-cwd -- pi'
+alias nopi='nono run --silent --allow-cwd -- pi'
+
+export CQ_ADDR='https://cq.exchange'
+export CQ_API_KEY=$(pass agents/cq/api-key)

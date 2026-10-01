@@ -34,3 +34,9 @@ export PODMAN_COMPOSE_WARNING_LOGS=false
 
 # zmx-picker config https://github.com/EarthmanMuons/zmx-picker
 export ZP_ROOT="$HOME/Code"
+
+if [[ -z "$WAYLAND_DISPLAY" && -z "$DISPLAY" ]]; then
+ export PINENTRY_USER_DATA=curses
+fi
+
+export NONO_PROFILE=pi
