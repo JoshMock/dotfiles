@@ -28,6 +28,7 @@ SKIP_REPOS = [
     "agent-skills-sandbox",
     "copilot-cowork-plugin",
     "cursor-plugins",
+    "go-elasticsearch",
 ]
 
 if (
