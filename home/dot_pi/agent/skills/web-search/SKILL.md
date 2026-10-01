@@ -11,7 +11,16 @@ A [Hister](https://hister.org/) instance runs locally on `localhost:4433`. If th
 
 If the `jina` CLI tool is available, and `pass agents/jina-reader/pi` exists, **ALWAYS** use `jina search` to do a web search. Ensure `JINA_API_KEY=$(pass agents/jina-reader/pi)` env var is set.
 
-If `jina` is not installed or `pass` does not return a key, continue to the next section.
+If `jina` is not installed, use the Jina web API. Example with `curl`:
+
+```bash
+# search for "jina ai"; X-Respond-With: no-content returns titles/URLs/descriptions only
+curl "https://s.jina.ai/?q=jina+ai" \
+  -H "Authorization: Bearer $(pass agents/jina-reader/pi)" \
+  -H "X-Respond-With: no-content"
+```
+
+If `pass` does not return a key, continue to the next section.
 
 # SearXNG Search
 
