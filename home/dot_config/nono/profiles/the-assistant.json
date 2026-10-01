@@ -1,0 +1,34 @@
+{
+  "extends": [
+    "pi"
+  ],
+  "meta": {
+    "name": "the-assistant",
+    "version": "1.0.0",
+    "description": "for ~/Code/the-assistant/",
+    "author": "Josh Mock"
+  },
+  "filesystem": {
+    "allow": [
+      "~/.config/gws",
+      "~/Code/llm-wiki",
+      "~/.task",
+      "~/.taskrc",
+      "~/.agents/cron"
+    ],
+    "write": [
+      "~/.password-store/email/work"
+    ],
+    "read": [
+      "~/Documents/notes-work/clients/",
+      "~/.task",
+      "~/.taskrc",
+      "~/.config/calendula",
+      "~/.config/cardamum",
+      "~/.config/himalaya",
+      "~/.config/ortie",
+      "~/.config/neverest",
+      "~/.local/state/neverest"
+    ]
+  }
+}

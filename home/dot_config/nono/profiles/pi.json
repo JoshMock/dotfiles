@@ -6,50 +6,37 @@
     "name": "pi",
     "version": "1.0.0",
     "description": "Runtime-discovered path additions for pi",
-    "author": null
-  },
-  "security": {
-    "signal_mode": null,
-    "process_info_mode": null,
-    "ipc_mode": null,
-    "capability_elevation": null,
-    "approval_backends": {},
-    "approval_defaults": null,
-    "wsl2_proxy_policy": null
+    "author": "Josh Mock"
   },
   "groups": {
     "include": [
       "bun_runtime",
       "mise_manager",
       "git_config"
-    ],
-    "exclude": []
-  },
-  "commands": {
-    "allow": [],
-    "deny": []
+    ]
   },
   "filesystem": {
     "allow": [
       "/tmp",
-      "~/Code/the-agency",
       "~/.pi/agent/sessions",
       "~/.npm",
-      "~/.config/gws",
       "~/.gnupg",
       "~/.config/gcloud",
       "~/.local/share/cq"
     ],
     "read": [
-      "~/.config/nono",
+      "~/.elastic",
       "~/.config/jj",
-      "~/.local/share/mise/installs/node",
+      "~/.config/jj/repos",
+      "~/.local/share/mise",
       "~/.local/bin",
-      "~/.local/share/pipx/venvs/jina-cli",
       "~/.password-store",
-      "~/.config/jj/repos"
+      "/usr/include",
+      "~/.config/bugwarrior",
+      "~/.task",
+      "~/.taskrc",
+      "~/Code/the-agency"
     ],
-    "write": [],
     "allow_file": [
       "~/.config/gh/config.yml",
       "~/.ripgreprc",
@@ -64,63 +51,22 @@
       "~/Code/llm-wiki/AGENTS.md",
       "~/.config/jj/config.toml",
       "~/.elasticrc.yml",
-      "~/.docker/config.json"
+      "~/.docker/config.json",
+      "/model",
+      "~/.config/containers/containers.conf"
     ],
-    "read_file": [],
-    "write_file": [],
-    "unix_socket": [],
-    "unix_socket_bind": [],
-    "unix_socket_dir": [],
-    "unix_socket_dir_bind": [],
-    "unix_socket_subtree": [],
-    "unix_socket_subtree_bind": [],
-    "deny": [],
     "bypass_protection": [
       "~/.gnupg",
       "~/.password-store",
       "~/.docker/config.json",
       "~/.config/gcloud"
-    ],
-    "suppress_save_prompt": []
+    ]
   },
   "network": {
     "block": false,
-    "allow_http2": false,
-    "allow_domain": [],
-    "deny_domain": [],
-    "open_port": [],
-    "open_port_range": [],
-    "listen_port": [],
-    "listen_port_range": [],
-    "connect_port": [],
-    "no_proxy": [],
-    "custom_credentials": {},
-    "tls_intercept": null,
-    "upstream_proxy": null,
-    "upstream_bypass": []
+    "allow_http2": true
   },
-  "diagnostics": {
-    "suppress_system_services": []
-  },
-  "linux": {
-    "af_unix_mediation": null,
-    "sandbox_policy": null
-  },
-  "env_credentials": {},
-  "credential_capture": {},
-  "credential_providers": {},
-  "credential_routes": [],
   "workdir": {
-    "access": "none"
-  },
-  "hooks": {},
-  "session_hooks": {},
-  "rollback": {
-    "exclude_patterns": [],
-    "exclude_globs": []
-  },
-  "skipdirs": [],
-  "packs": [],
-  "command_args": [],
-  "unsafe_macos_seatbelt_rules": []
+    "access": "readwrite"
+  }
 }
