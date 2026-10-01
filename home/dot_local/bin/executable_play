@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 
 playlist=$1
+status=0
 
 pushd /home/joshmock/Music >/dev/null || exit 1
 
 while read -r line; do
   echo "$line"
-  git annex get "$line" &>/dev/null
-  mpc -h :: add "file://$(python3 -c 'import sys,urllib.parse as u; print(u.quote(sys.argv[1]))' "$line")" &>/dev/null
+  git annex get "$line" >/dev/null || status=1
+  mpc -h :: add "file://$(python3 -c 'import os.path,sys,urllib.parse as u; print(u.quote(os.path.join(*sys.argv[1:])))' "$PWD" "$line")" || status=1
 done <"$playlist"
 
-playerctl --player=mopidy status | grep -sq '^Playing$' || playerctl --player=mopidy play
+mpc -h :: status 2>/dev/null | grep -q '^\[playing\]' || mpc -h :: play >/dev/null 2>&1
 
 popd >/dev/null || exit 1
+
+exit $status
