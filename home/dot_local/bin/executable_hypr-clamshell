@@ -1,15 +1,17 @@
 #!/usr/bin/env zsh
 
-if [[ "$(hyprctl monitors)" =~ "\sDP-[0-9]+" ]]; then
-  # if external monitor, closing laptop lid enables clamshell mode
-  if [[ $1 == "open" ]]; then
-    hyprctl keyword monitor "eDP-1, 3456x2160, 2560x0, 2"
-  else
-    hyprctl keyword monitor "eDP-1,disable"
-  fi
+# always re-enable the laptop screen on open, even if AC was unplugged while closed
+if [[ $1 == "open" ]]; then
+  [[ $HOST == ravedeath ]] && scale=1 || scale=2
+  hyprctl eval "hl.monitor({ output = 'eDP-1', disabled = false, position = '2560x0', mode = 'preferred', scale = $scale, bitdepth = 10 })"
+elif [[ "$(</sys/class/power_supply/AC/online)" == 1 && "$(hyprctl monitors)" =~ "\sDP-[0-9]+" ]]; then
+  # external monitor on AC: closing the lid enables clamshell mode
+  ext=$(hyprctl monitors -j | jq -r '.[] | select(.name != "eDP-1") | .name' | head -1)
+  for ws in $(hyprctl workspaces -j | jq -r '.[] | select(.monitor == "eDP-1") | .id'); do
+    hyprctl eval "hl.dispatch(hl.dsp.workspace.move({ workspace = $ws, monitor = '$ext' }))"
+  done
+  hyprctl eval "hl.monitor({ output = 'eDP-1', disabled = true })"
 else
-  # if no external monitor, closing laptop lid locks the screen
-  if [[ $1 == "close" ]]; then
-    hyprlock
-  fi
+  # otherwise logind suspends; lock first
+  hyprlock
 fi

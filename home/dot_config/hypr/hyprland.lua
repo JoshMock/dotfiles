@@ -131,9 +131,14 @@ elseif get_hostname() == "ravedeath" then
 end
 
 hl.monitor({ output = "eDP-1", position = "2560x0", mode = "preferred", scale = edp1_scale, bitdepth = 10 })
-hl.monitor({ output = "DP-2", disabled = true })
-hl.monitor({ output = "DP-3", position = "0x0", mode = "2560x1440", scale = 1, bitdepth = 10 })
-hl.monitor({ output = "DP-4", disabled = true })
+local lg_monitor = "desc:LG Electronics LG UltraFine"
+hl.monitor({
+  output = lg_monitor,
+  position = "0x0",
+  mode = "2560x1440",
+  scale = 1,
+  bitdepth = 10,
+})
 
 hl.curve("wind", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
 hl.curve("winIn", { type = "bezier", points = { { 0.1, 1.0 }, { 0.1, 1.0 } } })
@@ -251,8 +256,8 @@ hl.bind("CTRL + SHIFT + SPACE", hl.dsp.exec_cmd("swaync-client --toggle-panel"))
 
 -- bind to lid open/close events
 local lid = "Lid Switch"
-hl.bind("switch:off:" .. lid, hl.dsp.exec_cmd("~/.local/bin/hypr-clamshell close"))
-hl.bind("switch:on:" .. lid, hl.dsp.exec_cmd("~/.local/bin/hypr-clamshell open"))
+hl.bind("switch:on:" .. lid, hl.dsp.exec_cmd("~/.local/bin/hypr-clamshell close"), { locked = true })
+hl.bind("switch:off:" .. lid, hl.dsp.exec_cmd("~/.local/bin/hypr-clamshell open"), { locked = true })
 
 -- media controls
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { repeating = true })
@@ -274,13 +279,13 @@ hl.bind(meh .. " + T", hl.dsp.exec_cmd("rofi-tidal"))
 hl.bind(meh .. " + V", hl.dsp.exec_cmd("pypr toggle volume"))
 hl.bind(meh .. " + R", hl.dsp.exec_cmd("pypr toggle system"))
 
-hl.workspace_rule({ workspace = "1", monitor = "DP-3", default = true })
-hl.workspace_rule({ workspace = "2", monitor = "DP-3" })
-hl.workspace_rule({ workspace = "3", monitor = "DP-3" })
-hl.workspace_rule({ workspace = "4", monitor = "DP-3" })
+hl.workspace_rule({ workspace = "1", monitor = lg_monitor, default = true })
+hl.workspace_rule({ workspace = "2", monitor = lg_monitor })
+hl.workspace_rule({ workspace = "3", monitor = lg_monitor })
+hl.workspace_rule({ workspace = "4", monitor = lg_monitor })
 hl.workspace_rule({
   workspace = "5",
-  monitor = "DP-3",
+  monitor = lg_monitor,
   -- experimental: trying to make zoom behave better
   gaps_in = 0,
   gaps_out = 0,

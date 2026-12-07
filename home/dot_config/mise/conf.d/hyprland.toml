@@ -9,3 +9,25 @@
 "pacman:hyprpolkitagent" = "latest"
 "pacman:hyprutils" = "latest"
 "pacman:xdg-desktop-portal-hyprland" = "latest"
+
+[bootstrap.directories."/etc/systemd/logind.conf.d"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/systemd/logind.conf.d/lid.conf"]
+source = "./files/login.d/lid.conf"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.directories."/etc/systemd/sleep.conf.d"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/systemd/sleep.conf.d/hibernate.conf"]
+source = "./files/hyprland/hibernate.conf"
+owner = "root"
+group = "root"
+mode = "0644"
