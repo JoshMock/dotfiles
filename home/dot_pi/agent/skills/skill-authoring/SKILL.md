@@ -93,3 +93,7 @@ description: Explain when to use this skill and what it accomplishes.
 ## References
 
 - Agent Skills specification: /home/joshmock/Downloads/specification.md
+
+## Size and trimming
+
+Progressive disclosure is the key pattern: keep SKILL.md short (trigger, core steps), move detail to linked `references/` files, and when trimming move text there rather than deleting it.
