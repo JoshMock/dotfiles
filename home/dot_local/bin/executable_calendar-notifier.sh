@@ -24,28 +24,18 @@ mkdir -p "$STATE_DIR"
 # cron doesn't set it, so derive it from the UID if missing.
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 
-NOW_ISO=$(date --iso-8601=seconds)
 NOW_EPOCH=$(date +%s)
-HORIZON_ISO=$(date -d "+${LOOKAHEAD_SECS} seconds" --iso-8601=seconds)
 
-# fetch events from now through the lookahead window
-GWS_STDERR=$(mktemp)
-GWS_EXIT=0
-EVENTS_JSON=$(gws calendar events list \
-  --params "{\"calendarId\":\"${CALENDAR}\",\"timeMin\":\"${NOW_ISO}\",\"timeMax\":\"${HORIZON_ISO}\",\"singleEvents\":true,\"orderBy\":\"startTime\"}" \
-  --format json 2>"$GWS_STDERR") || GWS_EXIT=$?
-GWS_ERR=$(cat "$GWS_STDERR"); rm -f "$GWS_STDERR"
+# fetch events from today through the horizon's day (calendula filters by whole days)
+CAL_STDERR=$(mktemp)
+CAL_EXIT=0
+EVENTS_JSON=$(mise x github:pimalaya/calendula@1.0.0 -- calendula event list \
+  --from "$(date +%F)" --to "$(date -d "+${LOOKAHEAD_SECS} seconds" +%F)" \
+  --json 2>"$CAL_STDERR") || CAL_EXIT=$?
+CAL_ERR=$(cat "$CAL_STDERR"); rm -f "$CAL_STDERR"
 
-if [[ $GWS_EXIT -ne 0 ]] && echo "$GWS_ERR$EVENTS_JSON" | grep -qi '401\|unauthorized\|invalid_grant'; then
-  MSG="calendar-notifier: 401 Unauthorized — token expired or revoked. Run: gws auth login"
-  logger -t calendar-notifier "$MSG"
-  notify-send --app-name=Calendar --icon=dialog-error --urgency=critical "Calendar auth failed" "$MSG" 2>/dev/null || true
-  echo "$MSG" >&2
-  exit 1
-fi
-
-if [[ $GWS_EXIT -ne 0 ]]; then
-  MSG="calendar-notifier: gws exited $GWS_EXIT — ${GWS_ERR}"
+if [[ $CAL_EXIT -ne 0 ]]; then
+  MSG="calendar-notifier: calendula exited $CAL_EXIT — ${CAL_ERR}"
   logger -t calendar-notifier "$MSG"
   echo "$MSG" >&2
   exit 1
@@ -53,19 +43,21 @@ fi
 
 # filter to accepted/tentative, extract fields including stable event id
 JQ_FILTER=$(cat <<'JQEOF'
-[.items[] |
-  (.attendees // [] | map(select(.self == true)) | first // null) as $me |
+[.events[] |
+  select(.allDay == false and .status != "CANCELLED") |
+  (.attendees // [] | map(select(.email == $me)) | first // null) as $me_att |
   (if (.attendees | length) == 0 then "accepted"
-   elif $me then $me.responseStatus
+   elif $me_att then ($me_att.partstat | ascii_downcase)
    else "declined" end) as $status |
   select($status == "accepted" or $status == "tentative") |
   {
-    id,
+    id: (.uid + "_" + (.recurrenceId // "")),
     summary,
-    start: .start.dateTime,
-    end:   .end.dateTime,
+    start,
+    end,
     status: $status,
-    htmlLink,
+    # shortcut: series-level link for recurring events, upgrade if per-instance links matter
+    htmlLink: ("https://calendar.google.com/calendar/event?eid=" + ((((.uid | sub("@google.com$"; "")) + " " + $me) | @base64) | gsub("="; ""))),
     location: (.location // ""),
     zoom: (
       (.description // "") as $desc |
@@ -82,7 +74,7 @@ JQ_FILTER=$(cat <<'JQEOF'
 JQEOF
 )
 
-FILTERED=$(echo "$EVENTS_JSON" | jq "$JQ_FILTER")
+FILTERED=$(echo "$EVENTS_JSON" | jq --arg me "$CALENDAR" "$JQ_FILTER")
 EVENT_COUNT=$(echo "$FILTERED" | jq 'length')
 
 # track which event hashes are active this run (for cleanup)
@@ -100,6 +92,10 @@ for i in $(seq 0 $((EVENT_COUNT - 1))); do
 
   START_EPOCH=$(date -d "$START" +%s)
   END_EPOCH=$(date -d "$END" +%s)
+  # calendula's window is whole days; drop events outside the real lookahead
+  if (( END_EPOCH <= NOW_EPOCH || START_EPOCH - NOW_EPOCH > LOOKAHEAD_SECS )); then
+    continue
+  fi
   START_HUMAN=$(date -d "$START" '+%-l:%M %p')
   END_HUMAN=$(date -d "$END" '+%-l:%M %p')
 
